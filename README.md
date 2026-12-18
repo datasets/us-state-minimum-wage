@@ -3,7 +3,7 @@ The federal minimum wage has been $7.25 an hour since July 2009, but most states
 ## What stands out
 
 - **The federal minimum is worth less than at any time since 1975, where this series starts.** In 2026 dollars it was $13.81 in 1979 and $10.88 in 2010; inflation has since cut the unchanged $7.25 by a third.
-- **States have taken over.** The number of states (and DC) above the federal rate rose from 2 in 1975 to 17 in 1990, 15 in 2010 and 31 in 2026. The median minimum wage across the states and DC is now $11.85.
+- **States have taken over.** The number of states (and DC) above the federal rate rose from 2 in 1975 to 17 in 1990, 15 in 2010 and 31 in 2026. The count falls whenever the federal rate catches up: it peaked at 33 in 2008, then fell to 15 in 2010 after the federal rate rose to $7.25. The median minimum wage across the states and DC is now $11.85.
 - **The highest are DC ($17.95), Washington ($17.13), Connecticut ($16.94) and California ($16.90).**
 - **20 states still pay the federal $7.25**, mostly in the South and Midwest, among them Texas, North Carolina, Georgia and Indiana. Georgia and Wyoming have state minimums of $5.15, but the federal rate applies to most jobs there.
 

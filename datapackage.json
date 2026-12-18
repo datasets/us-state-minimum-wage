@@ -1,7 +1,7 @@
 {
   "name": "us-state-minimum-wage",
   "title": "US State Minimum Wages on 1 January, 1975-2026",
-  "description": "The minimum wage in force in each US state and Washington DC on 1 January of every year from 1975 to 2026, with the federal rate and values in today's dollars. 30 states and DC now pay more than the federal $7.25, up from 2 in 1975, and 17 states and DC pay $15 or more; the federal minimum, unchanged since 2009, is worth less than at any time since at least 1975. From Vaghul and Zipperer's historical series (to 2022) and the US Department of Labor (2023-2026).",
+  "description": "The minimum wage in force in each US state and Washington DC on 1 January of every year from 1975 to 2026, with the federal rate and values in today's dollars. 30 states and DC now pay more than the federal $7.25, up from 2 in 1975, and 17 states and DC pay $15 or more; the federal minimum, unchanged since 2009, is worth less than at any time since 1975, where the series starts. From Vaghul and Zipperer's historical series (to 2022) and the US Department of Labor (2023-2026).",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
