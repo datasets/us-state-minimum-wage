@@ -128,7 +128,7 @@ def main():
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["year", "federal_minimum_wage", "federal_minimum_wage_2026_dollars", "states_above_federal", "median_state_minimum_wage", "highest_state_minimum_wage"])
         w.writerows(summary)
-    print(f"{len(out)} state-years (1975-2026, {len(STATES)} states and DC); DOL Jan 2022 matches Zipperer for all")
+    print(f"{len(out)} state-years (1975-2026, {len(STATES) - 1} states and DC); DOL Jan 2022 matches Zipperer for all")
 
 
 if __name__ == "__main__":
