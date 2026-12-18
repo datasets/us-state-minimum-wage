@@ -1,0 +1,228 @@
+{
+  "name": "us-state-minimum-wage",
+  "title": "US State Minimum Wages on 1 January, 1975-2026",
+  "description": "The minimum wage in force in each US state and Washington DC on 1 January of every year from 1975 to 2026, with the federal rate and values in today's dollars. 30 states and DC now pay more than the federal $7.25, up from 2 in 1975, and 17 states and DC pay $15 or more; the federal minimum, unchanged since 2009, is worth less than at any time since at least 1975. From Vaghul and Zipperer's historical series (to 2022) and the US Department of Labor (2023-2026).",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "minimum wage",
+    "state minimum wage",
+    "federal minimum wage",
+    "$7.25",
+    "$15 minimum wage",
+    "wages",
+    "labor",
+    "real minimum wage",
+    "Department of Labor",
+    "Fight for 15"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "CC0 1.0: Vaghul and Zipperer's Historical State and Sub-state Minimum Wages are released under CC0 (data); the 2023-2026 values are from the US Department of Labor, a US federal work in the public domain; CPI from the US Bureau of Labor Statistics (public domain).",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Kavya Vaghul and Ben Zipperer, Historical State and Sub-state Minimum Wages, v1.4.0 (state monthly, to December 2022), Washington Center for Equitable Growth",
+      "path": "https://github.com/benzipperer/historicalminwage/releases/tag/v1.4.0",
+      "version": "v1.4.0, mw_state_monthly.xlsx retrieved 2026-12-19"
+    },
+    {
+      "title": "US Department of Labor, Wage and Hour Division, State Minimum Wage Laws, editions 'Updated January 1' of 2022-2026, as archived by the Internet Archive (20220115135644, 20230113223705, 20240116235207, 20250110203532, 20260111193842)",
+      "path": "https://www.dol.gov/agencies/whd/minimum-wage/state"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, CPI-U all items, not seasonally adjusted (January of each year), as published in datasets/us-federal-minimum-wage-history-real",
+      "path": "https://datahub.io/core/us-federal-minimum-wage-history-real"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "resources": [
+    {
+      "name": "summary",
+      "path": "data/summary.csv",
+      "title": "Federal minimum wage and how many states pay more, one row per year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (rates in force on 1 January)."
+          },
+          {
+            "name": "federal_minimum_wage",
+            "type": "number",
+            "description": "Federal minimum wage on 1 January, dollars per hour."
+          },
+          {
+            "name": "federal_minimum_wage_2026_dollars",
+            "type": "number",
+            "description": "The same in January 2026 dollars (adjusted with the January CPI-U)."
+          },
+          {
+            "name": "states_above_federal",
+            "type": "integer",
+            "description": "States and DC (51 in all) whose minimum wage was above the federal rate."
+          },
+          {
+            "name": "median_state_minimum_wage",
+            "type": "number",
+            "description": "Median of the 51 minimum wages in force (states and DC), dollars per hour."
+          },
+          {
+            "name": "highest_state_minimum_wage",
+            "type": "number",
+            "description": "Highest minimum wage in force in any state or DC, dollars per hour."
+          }
+        ]
+      }
+    },
+    {
+      "name": "state-minimum-wage",
+      "path": "data/state-minimum-wage.csv",
+      "title": "Minimum wage in force in each state on 1 January, one row per state and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "usps"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (rate in force on 1 January)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State or District of Columbia."
+          },
+          {
+            "name": "usps",
+            "type": "string",
+            "description": "Two-letter postal code."
+          },
+          {
+            "name": "minimum_wage",
+            "type": "number",
+            "description": "Minimum wage in force on 1 January, dollars per hour: the higher of the state's general rate and the federal rate. Where a state sets tiers by employer size, the rate for the largest employers; New York's rate is the one for the state outside New York City and its suburbs; local (city or county) minimums are not included."
+          },
+          {
+            "name": "federal_minimum_wage",
+            "type": "number",
+            "description": "Federal minimum wage on 1 January, dollars per hour."
+          },
+          {
+            "name": "above_federal",
+            "type": "boolean",
+            "description": "True if the state's minimum wage was above the federal rate."
+          },
+          {
+            "name": "minimum_wage_2026_dollars",
+            "type": "number",
+            "description": "Minimum wage in January 2026 dollars (adjusted with the January CPI-U)."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Vaghul-Zipperer (1975-2022) or US Department of Labor (2023-2026).",
+            "constraints": {
+              "enum": [
+                "Vaghul-Zipperer",
+                "US Department of Labor"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "states-above-federal",
+      "title": "30 states and DC now pay more than the federal $7.25 minimum wage, up from 2 in 1975",
+      "description": "Number of states (plus DC) whose minimum wage on 1 January was above the federal rate, 1975-2026.",
+      "resources": [
+        "summary"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.states_above_federal)",
+            "as": "n"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#0f766e"
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1974,
+                2027
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 10
+            }
+          },
+          "y": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "States (and DC) above the federal minimum"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "n",
+              "type": "quantitative",
+              "title": "States above federal"
+            },
+            {
+              "field": "federal_minimum_wage",
+              "type": "quantitative",
+              "title": "Federal minimum ($)"
+            },
+            {
+              "field": "median_state_minimum_wage",
+              "type": "quantitative",
+              "title": "Median state minimum ($)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
